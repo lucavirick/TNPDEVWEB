@@ -241,7 +241,7 @@ img { max-width: 100%; height: auto; }
     will-change: transform;
     backface-visibility: hidden;
 }
-.lp-logo-marquee:hover .lp-logo-track { animation-play-state: paused; }
+@media (hover: hover) { .lp-logo-marquee:hover .lp-logo-track { animation-play-state: paused; } }
 .lp-logo-set {
     display: flex;
     align-items: center;
