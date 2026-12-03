@@ -964,18 +964,35 @@ img { max-width: 100%; height: auto; }
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
     }
+    .lp-faq-q::before,
     .lp-faq-q::after {
-        content: "+";
+        content: "";
         position: absolute;
-        right: 4px;
+        right: 6px;
         top: 50%;
-        transform: translateY(-50%);
-        font-size: 22px;
-        font-weight: 400;
-        line-height: 1;
-        color: var(--accent-red);
+        width: 14px;
+        height: 2px;
+        margin-top: -1px;
+        border-radius: 1px;
+        background: var(--accent-red);
+        transition: transform 0.2s ease;
     }
-    .lp-faq-item.is-open .lp-faq-q::after { content: "2"; }
+    .lp-faq-q::after { transform: rotate(90deg); }
+    .lp-faq-item.is-open .lp-faq-q::after { transform: rotate(0deg); }
     .lp-faq-a { display: none; padding: 0 0 18px; }
     .lp-faq-item.is-open .lp-faq-a { display: block; }
 }
+
+/* ── Testimonials stack in one grid cell, so the carousel is always as tall as the
+      longest quote and the page below it doesn't jump when the quote changes ── */
+.lp-proof-carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+.lp-proof-quote,
+.lp-proof-quote.active {
+    position: static;
+    grid-area: 1 / 1;
+    justify-content: center;
+}
+.lp-proof-dots { grid-area: 2 / 1; }
