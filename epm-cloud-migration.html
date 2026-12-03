@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="landing.css?v=23">
+    <link rel="stylesheet" href="landing.css?v=25">
     <link rel="icon" type="image/png" href="img/The-Nth-Power-Favicon.png">
     <link rel="canonical" href="https://thenthpower.com/epm-cloud-migration.html">
     <meta property="og:title" content="EPM Cloud Migration | On-Premises EPM to Oracle Cloud | The Nth Power">
@@ -146,7 +146,7 @@
     <section class="lp-section lp-situation">
         <div class="container">
             <div class="lp-situation-text">
-                <div class="lp-section-tag">The migration challenge</div>
+                <div class="lp-section-tag hide-mobile">The migration challenge</div>
                 <h2>Oracle is moving to the cloud. Your EPM environment needs a plan.</h2>
                 <p class="lp-section-desc">On-premises support timelines are tightening. The longer you wait, the more compressed the migration window becomes and the higher the risk to your financial reporting.</p>
             </div>
@@ -382,6 +382,43 @@
         var e = entries[0];
         bar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0);
     }).observe(heroCta);
+})();
+</script>
+<script>
+(function () {
+    var mq = window.matchMedia('(max-width: 768px)');
+    var items = document.querySelectorAll('.lp-faq-item');
+    if (!items.length) return;
+    items.forEach(function (item, i) {
+        var q = item.querySelector('.lp-faq-q'), a = item.querySelector('.lp-faq-a');
+        if (!q || !a) return;
+        a.id = a.id || 'faq-a-' + i;
+        function toggle() {
+            if (!mq.matches) return;
+            var open = item.classList.toggle('is-open');
+            q.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        q.addEventListener('click', toggle);
+        q.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+    });
+    function sync() {
+        items.forEach(function (item) {
+            var q = item.querySelector('.lp-faq-q'), a = item.querySelector('.lp-faq-a');
+            if (!q || !a) return;
+            if (mq.matches) {
+                q.setAttribute('role', 'button');
+                q.setAttribute('tabindex', '0');
+                q.setAttribute('aria-controls', a.id);
+                q.setAttribute('aria-expanded', item.classList.contains('is-open') ? 'true' : 'false');
+            } else {
+                ['role', 'tabindex', 'aria-controls', 'aria-expanded'].forEach(function (n) { q.removeAttribute(n); });
+            }
+        });
+    }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
 })();
 </script>
 </body>
